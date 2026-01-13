@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trifecta Empowerment Workbook - Mind Body Soul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-teal: #00B8B8;
+      --dark-teal: #009999;
+      --navy: #1a3a4a;
+      --dark-navy: #002f4b;
+      --light-bg: #f8fafa;
+      --white: #ffffff;
+      --gray-light: #e8f0f0;
+      --gray-medium: #b8c8c8;
+      --text-dark: #2a3a4a;
+      --accent-gold: #c9a962;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text-dark);
+      background: var(--white);
+      font-size: 11pt;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        font-size: 10pt;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .no-print { display: none; }
+      section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .writing-lines {
+        border-bottom: 1px solid #ccc !important;
+      }
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.75in;
+      background: var(--white);
+      min-height: 11in;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 10in;
+      background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary-teal), var(--dark-navy));
+    }
+
+    .cover-page::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--dark-navy), var(--primary-teal));
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .logo-container img {
+      height: 120px;
+      max-width: 200px;
+      object-fit: contain;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: var(--dark-navy);
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .cover-subtitle {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--primary-teal);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .cover-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-top: 30px;
+      padding: 20px 40px;
+      border-top: 2px solid var(--primary-teal);
+      border-bottom: 2px solid var(--primary-teal);
+    }
+
+    .partnership-text {
+      margin-top: 50px;
+      font-size: 0.95rem;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+
+    /* About Author Section */
+    .author-section {
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .author-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--primary-teal);
+      box-shadow: 0 10px 40px rgba(0, 184, 184, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark-navy);
+      margin-bottom: 8px;
+    }
+
+    .author-title {
+      font-size: 1rem;
+      color: var(--primary-teal);
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .author-bio {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+
+    /* Section Headers */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dark-navy);
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid var(--primary-teal);
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--primary-teal);
+      margin-top: 35px;
+      margin-bottom: 15px;
+      padding-left: 15px;
+      border-left: 4px solid var(--primary-teal);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    /* Content Blocks */
+    .intro-block {
+      background: linear-gradient(135deg, var(--light-bg) 0%, var(--gray-light) 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 25px 0;
+      border-left: 5px solid var(--primary-teal);
+    }
+
+    .highlight-box {
+      background: var(--white);
+      border: 2px solid var(--primary-teal);
+      border-radius: 12px;
+      padding: 25px;
+      margin: 20px 0;
+    }
+
+    .philosophy-card {
+      background: linear-gradient(135deg, var(--dark-navy) 0%, var(--navy) 100%);
+      color: var(--white);
+      padding: 30px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .philosophy-card h3 {
+      color: var(--primary-teal);
+      margin-top: 0;
+    }
+
+    .philosophy-item {
+      display: flex;
+      align-items: flex-start;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+
+    .philosophy-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-teal);
+      margin-right: 20px;
+      min-width: 40px;
+    }
+
+    .philosophy-content strong {
+      color: var(--primary-teal);
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    /* Quote Blocks */
+    .quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--navy);
+      padding: 25px 35px;
+      margin: 30px 0;
+      background: var(--light-bg);
+      border-left: 4px solid var(--primary-teal);
+      border-radius: 0 12px 12px 0;
+      position: relative;
+    }
+
+    .quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--primary-teal);
+      opacity: 0.3;
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Writing Lines */
+    .writing-area {
+      margin: 20px 0;
+    }
+
+    .writing-prompt {
+      font-weight: 600;
+      color: var(--dark-navy);
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .writing-lines {
+      border-bottom: 1.5px solid var(--gray-medium);
+      height: 35px;
+      margin-bottom: 0;
+      background: linear-gradient(to bottom, transparent 33px, var(--gray-medium) 33px);
+      background-size: 100% 35px;
+    }
+
+    .writing-lines-container {
+      min-height: 175px;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 33px,
+        var(--gray-medium) 33px,
+        var(--gray-medium) 34.5px
+      );
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+    }
+
+    .writing-lines-small {
+      min-height: 105px;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 33px,
+        var(--gray-medium) 33px,
+        var(--gray-medium) 34.5px
+      );
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+    }
+
+    /* Tables */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .styled-table th {
+      background: linear-gradient(135deg, var(--dark-navy), var(--navy));
+      color: var(--white);
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .styled-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--gray-light);
+      vertical-align: top;
+    }
+
+    .styled-table tr:nth-child(even) {
+      background: var(--light-bg);
+    }
+
+    .styled-table tr:hover {
+      background: var(--gray-light);
+    }
+
+    .table-input {
+      min-height: 60px;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 28px,
+        var(--gray-medium) 28px,
+        var(--gray-medium) 29px
+      );
+    }
+
+    /* Exercise Blocks */
+    .exercise-block {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 25px 0;
+      border: 1px solid var(--gray-light);
+    }
+
+    .exercise-block h3 {
+      margin-top: 0;
+      color: var(--primary-teal);
+    }
+
+    /* Numbered List Boxes */
+    .numbered-list {
+      counter-reset: item;
+      list-style: none;
+      padding: 0;
+    }
+
+    .numbered-list li {
+      counter-increment: item;
+      margin-bottom: 25px;
+      padding-left: 50px;
+      position: relative;
+    }
+
+    .numbered-list li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 35px;
+      height: 35px;
+      background: var(--primary-teal);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Checkbox Items */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 12px 0 12px 40px;
+      border-bottom: 1px solid var(--gray-light);
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--primary-teal);
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 40px;
+      border-top: 2px solid var(--gray-light);
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    /* Decorative Elements */
+    .section-divider {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .section-divider::before {
+      content: '◆ ◆ ◆';
+      color: var(--primary-teal);
+      letter-spacing: 10px;
+    }
+
+    /* Instructions Box */
+    .instructions {
+      background: linear-gradient(135deg, #e6f7f7 0%, #d4f0f0 100%);
+      border-left: 4px solid var(--primary-teal);
+      padding: 20px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    .instructions strong {
+      color: var(--dark-navy);
+    }
+
+    /* Goal Cards */
+    .goal-card {
+      background: var(--white);
+      border: 2px solid var(--gray-light);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .goal-card h4 {
+      color: var(--primary-teal);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(135deg, var(--dark-navy) 0%, var(--navy) 100%);
+      color: var(--white);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contact-section h2 {
+      color: var(--white);
+      border: none;
+      padding: 0;
+      margin-bottom: 25px;
+    }
+
+    .contact-item {
+      margin: 10px 0;
+      font-size: 1.05rem;
+    }
+
+    .contact-item strong {
+      color: var(--primary-teal);
+    }
+
+    /* Commitment Section */
+    .commitment-box {
+      border: 3px solid var(--primary-teal);
+      border-radius: 15px;
+      padding: 35px;
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .signature-line {
+      border-bottom: 2px solid var(--navy);
+      width: 250px;
+      margin: 30px auto 10px auto;
+    }
+
+    .date-line {
+      border-bottom: 2px solid var(--navy);
+      width: 150px;
+      margin: 30px auto 10px auto;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    ul, ol {
+      margin: 15px 0 15px 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="page cover-page">
+  <div class="logo-container">
+    <img src="assets/trifecta-logo.png" alt="Trifecta - Mind Body Soul">
+    <img src="assets/illuminate-logo.png" alt="Illuminate - Ignite Your Inner Light">
+  </div>
+
+  <h1 class="cover-title">EMPOWERMENT WORKBOOK</h1>
+  <p class="cover-subtitle">A Journey to Self-Discovery & Recovery</p>
+
+  <div class="cover-tagline">
+    "The power to change your life lies within you."
+  </div>
+
+  <p class="partnership-text">
+    <strong>Trifecta Addiction & Mental Health Services</strong><br>
+    In Partnership with Illuminate<br>
+    Mind Body Soul | Ignite Your Inner Light
+  </p>
+</div>
+
+<!-- ==================== ABOUT THE AUTHOR ==================== -->
+<div class="page page-break">
+  <section class="author-section">
+    <img src="assets/author-photo.jpg" alt="Danielle Claughton" class="author-photo">
+    <h2 class="author-name">Danielle Claughton</h2>
+    <p class="author-title">Founding Director</p>
+    <div class="author-bio">
+      <p>
+        As the founder of Trifecta Addiction & Mental Health Services, I have dedicated my life to
+        helping individuals reclaim their power and build lasting recovery. My approach combines
+        evidence-based practices with a deeply personal understanding of the recovery journey.
+      </p>
+      <p>
+        This workbook represents years of experience working with individuals seeking freedom from
+        addiction. It is designed to empower you—not just to overcome addiction, but to discover
+        your authentic self and create a life filled with purpose, meaning, and joy.
+      </p>
+      <p>
+        <em>You have everything you need within you to transform your life. This workbook is simply
+        a guide to help you find it.</em>
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== INTRODUCTION ==================== -->
+<div class="page page-break">
+  <h1>Introduction</h1>
+
+  <div class="intro-block">
+    <p>
+      There are many <strong>modalities and programs of addiction recovery</strong>. The 12-step
+      program is well-known, but recovery paths are diverse. <strong>Trifecta</strong> offers a
+      unique, self-empowerment approach—focused on rebuilding, addressing root issues, and
+      celebrating the power within every participant.
+    </p>
+    <p>
+      This workbook is not about following a rigid program or surrendering your power to something
+      outside yourself. Instead, it's about recognizing that <strong>you</strong> are the architect
+      of your recovery. You have the strength, the wisdom, and the capability to create lasting change.
+    </p>
+  </div>
+
+  <div class="quote">
+    Recovery is not about becoming someone new. It's about uncovering the person you've always been
+    beneath the layers of addiction.
+  </div>
+
+  <h2>How to Use This Workbook</h2>
+
+  <div class="instructions">
+    <strong>Instructions:</strong> This workbook is designed to be completed at your own pace.
+    There is no rush—deep, meaningful reflection takes time. We encourage you to:
+    <ul>
+      <li>Find a quiet, comfortable space where you can reflect honestly</li>
+      <li>Write freely and openly—this is your private space for growth</li>
+      <li>Return to exercises as often as needed</li>
+      <li>Be compassionate with yourself throughout this journey</li>
+      <li>Celebrate your progress, no matter how small</li>
+    </ul>
+  </div>
+
+  <h2>What You Will Discover</h2>
+  <p>Through this workbook, you will:</p>
+  <ul class="checklist">
+    <li>Explore the root causes of your addiction</li>
+    <li>Develop honest self-awareness through reflection exercises</li>
+    <li>Identify and challenge character defects</li>
+    <li>Build upon your inherent strengths and assets</li>
+    <li>Create a personalized relapse prevention plan</li>
+    <li>Establish meaningful goals for your future</li>
+    <li>Make a commitment to your continued growth</li>
+  </ul>
+</div>
+
+<!-- ==================== THE TRIFECTA PHILOSOPHY ==================== -->
+<div class="page page-break">
+  <h1>The Trifecta Empowerment Philosophy</h1>
+
+  <p>
+    At the heart of our approach is a fundamental belief: <strong>you have the power to change
+    your life</strong>. We don't believe recovery requires surrendering your agency or relying
+    on external forces. Instead, we believe in equipping you with tools and supporting you as
+    you build your own path to recovery.
+  </p>
+
+  <div class="philosophy-card">
+    <h3>The "Three S" Philosophy</h3>
+
+    <div class="philosophy-item">
+      <span class="philosophy-number">1</span>
+      <div class="philosophy-content">
+        <strong>SOBRIETY</strong>
+        Achieve and maintain complete abstinence from substances. Sobriety is the foundation
+        upon which all other growth is built. It creates the clarity needed to do the deep
+        work of recovery.
+      </div>
+    </div>
+
+    <div class="philosophy-item">
+      <span class="philosophy-number">2</span>
+      <div class="philosophy-content">
+        <strong>SECULARITY</strong>
+        Recovery is a human responsibility. Your beliefs—religious, spiritual, or otherwise—are
+        personal and private. This program works regardless of your worldview because the power
+        to change comes from within you.
+      </div>
+    </div>
+
+    <div class="philosophy-item">
+      <span class="philosophy-number">3</span>
+      <div class="philosophy-content">
+        <strong>SELF-EMPOWERMENT</strong>
+        Build your personal recovery path with the tools provided. You are not broken; you are
+        not powerless. You have everything you need within you to create lasting change.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2>Your Commitment to Yourself</h2>
+  <p>
+    Before we begin, take a moment to reflect on why you're here and what you hope to achieve.
+    This is not about meeting someone else's expectations—this is about your life, your recovery,
+    your future.
+  </p>
+
+  <div class="writing-area">
+    <p class="writing-prompt">Why have I chosen to begin this journey of recovery?</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="writing-area">
+    <p class="writing-prompt">What do I hope to discover about myself through this process?</p>
+    <div class="writing-lines-container"></div>
+  </div>
+</div>
+
+<!-- ==================== UNDERSTANDING YOUR STORY ==================== -->
+<div class="page page-break">
+  <h1>Understanding Your Story</h1>
+
+  <div class="intro-block">
+    <p>
+      Every person's journey with addiction is unique. Before we can move forward, it's important
+      to understand where we've been. This section invites you to explore your history with honesty
+      and compassion—not to dwell in the past, but to gain insights that will inform your recovery.
+    </p>
+  </div>
+
+  <h2>Your History with Substances</h2>
+
+  <div class="exercise-block">
+    <h3>When did your use of substances begin?</h3>
+    <p>Consider: How old were you? What was happening in your life at that time?</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What circumstances or feelings led to your first use?</h3>
+    <p>Reflect on the environment, emotions, or situations that were present.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>How did your substance use evolve over time?</h3>
+    <p>Consider the progression from first use to the present.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2>Life Events Timeline</h2>
+  <p>
+    Create a timeline of significant life events alongside your substance use history. This can
+    help identify patterns and triggers.
+  </p>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Age/Year</th>
+        <th style="width: 42%;">Significant Life Event</th>
+        <th style="width: 43%;">Substance Use at This Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== HONESTY WORKSHEETS ==================== -->
+<div class="page page-break">
+  <h1>Honesty Worksheets</h1>
+
+  <div class="intro-block">
+    <p>
+      Honesty is the cornerstone of recovery. For many of us, addiction has been accompanied by
+      patterns of denial, minimization, and dishonesty—with others and with ourselves. This section
+      invites you to practice radical honesty as a foundation for genuine change.
+    </p>
+  </div>
+
+  <div class="quote">
+    The truth will set you free, but first it may make you uncomfortable. Embrace the discomfort—it's
+    a sign that real growth is happening.
+  </div>
+
+  <h2>Exploring Denial</h2>
+
+  <div class="exercise-block">
+    <h3>Denial: "I don't have a problem"</h3>
+    <p>
+      Describe times you told yourself or others that you didn't have a problem with substances.
+      What did you say? What were you trying to protect?
+    </p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Minimizing: "It's not that bad"</h3>
+    <p>
+      Describe times you minimized your use to yourself or others. How did you downplay the severity
+      of your situation?
+    </p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <h2>Rationalizing Behavior</h2>
+
+  <div class="exercise-block">
+    <h3>What excuses did you make for your substance use?</h3>
+    <p>List the justifications you used to continue using despite negative consequences.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Who or what did you blame for your substance use?</h3>
+    <p>Consider people, circumstances, or feelings you used to justify your behavior.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+</div>
+
+<!-- ==================== LYING EXERCISES ==================== -->
+<div class="page page-break">
+  <h1>The Cost of Dishonesty</h1>
+
+  <p>
+    Addiction often requires us to become skilled at deception. Recognizing the lies we've told
+    is an important step toward rebuilding trust—with ourselves and with others.
+  </p>
+
+  <h2>Lies to Others</h2>
+
+  <div class="exercise-block">
+    <h3>Five lies you told someone close to you about your use:</h3>
+    <ol class="numbered-list">
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+    </ol>
+  </div>
+
+  <h2>Lies to Yourself</h2>
+
+  <div class="exercise-block">
+    <h3>Five lies you told yourself about your problem:</h3>
+    <ol class="numbered-list">
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+    </ol>
+  </div>
+
+  <h2>People You Have Deceived</h2>
+
+  <div class="exercise-block">
+    <h3>List ten people you have lied to about your substance use:</h3>
+    <p>Consider family members, friends, employers, healthcare providers, and others.</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th style="width: 8%;">#</th>
+          <th style="width: 30%;">Person</th>
+          <th style="width: 62%;">What You Lied About</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td></td></tr>
+        <tr><td>7</td><td></td><td></td></tr>
+        <tr><td>8</td><td></td><td></td></tr>
+        <tr><td>9</td><td></td><td></td></tr>
+        <tr><td>10</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== MORAL INVENTORY ==================== -->
+<div class="page page-break">
+  <h1>Moral Inventory</h1>
+
+  <div class="intro-block">
+    <p>
+      A moral inventory is an honest assessment of our character—both our defects and our assets.
+      The goal is not self-criticism but self-awareness. By understanding our patterns, we can
+      consciously choose to cultivate our strengths and address our weaknesses.
+    </p>
+  </div>
+
+  <h2>Character Defects & Opposite Assets</h2>
+  <p>
+    For each character defect, provide an example of when you displayed this behavior. Then,
+    identify the opposite positive trait and give an example of when you've demonstrated that as well.
+  </p>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Character Defect</th>
+        <th>Your Example</th>
+        <th>Opposite Asset</th>
+        <th>Your Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Angry</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Forgiving</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Manipulative</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Transparent</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Selfish</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Generous</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Dishonest</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Truthful</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Fearful</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Courageous</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Resentful</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Accepting</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Arrogant</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Humble</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Impatient</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Patient</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Judgmental</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Compassionate</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Irresponsible</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><strong>Accountable</strong></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== DEEP MORAL INVENTORY CONTINUED ==================== -->
+<div class="page page-break">
+  <h1>Deep Reflection: Your Patterns</h1>
+
+  <h2>Identifying Patterns</h2>
+
+  <div class="exercise-block">
+    <h3>Which character defects appear most frequently in your life?</h3>
+    <p>Look at your examples above. What patterns do you notice?</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What situations tend to trigger these defects?</h3>
+    <p>Consider people, places, emotions, or circumstances that bring out your worst behaviors.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What strengths have you demonstrated even in difficult times?</h3>
+    <p>Reflect on times when you've shown resilience, kindness, or growth.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <h2>Taking Responsibility</h2>
+
+  <div class="exercise-block">
+    <h3>Describe a time when your life felt completely out of control.</h3>
+    <p>Be honest and expressive. This is a safe space for reflection.</p>
+    <div class="writing-lines-container"></div>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What role did you play in creating that situation?</h3>
+    <p>Without self-blame, honestly assess your contribution to your circumstances.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+</div>
+
+<!-- ==================== HARM & AMENDS ==================== -->
+<div class="page page-break">
+  <h1>Harm & Making Amends</h1>
+
+  <div class="intro-block">
+    <p>
+      Addiction often causes harm to others—sometimes in obvious ways, sometimes subtly.
+      Acknowledging this harm is not about guilt or shame; it's about taking responsibility
+      and, where possible, making things right.
+    </p>
+  </div>
+
+  <h2>People You Have Harmed</h2>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Person</th>
+        <th style="width: 40%;">How You Harmed Them</th>
+        <th style="width: 35%;">Possible Amends</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Harm to Yourself</h2>
+
+  <div class="exercise-block">
+    <h3>How have you harmed yourself through your addiction?</h3>
+    <p>Consider physical, emotional, financial, relational, and spiritual harm.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What amends can you make to yourself?</h3>
+    <p>How can you begin to repair the relationship with yourself?</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>Important Note About Making Amends</h3>
+    <p>
+      Making amends is not about apologizing or seeking forgiveness from others. It's about
+      taking concrete actions to repair harm where possible. Some guidelines:
+    </p>
+    <ul>
+      <li>Direct amends are appropriate when they won't cause further harm</li>
+      <li>Sometimes indirect amends (changed behavior) are more appropriate</li>
+      <li>Some amends may need to wait until you're stronger in recovery</li>
+      <li>Never make amends that would harm the other person or yourself</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== TRIGGERS & COPING ==================== -->
+<div class="page page-break">
+  <h1>Understanding Your Triggers</h1>
+
+  <div class="intro-block">
+    <p>
+      Triggers are people, places, emotions, or situations that create cravings or urges to use.
+      Understanding your personal triggers is essential for developing effective coping strategies.
+    </p>
+  </div>
+
+  <h2>Types of Triggers</h2>
+
+  <div class="exercise-block">
+    <h3>People Triggers</h3>
+    <p>List people who trigger your urge to use or who you associate with substance use:</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Place Triggers</h3>
+    <p>List locations that trigger your urge to use:</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Emotional Triggers</h3>
+    <p>List feelings or emotional states that make you want to use:</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Situational Triggers</h3>
+    <p>List situations or circumstances that trigger cravings:</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>The HALT Principle</h3>
+    <p>
+      You are most vulnerable to relapse when you are <strong>H</strong>ungry, <strong>A</strong>ngry,
+      <strong>L</strong>onely, or <strong>T</strong>ired. Always check in with yourself using HALT
+      when you feel triggered.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== COPING STRATEGIES ==================== -->
+<div class="page page-break">
+  <h1>Building Your Coping Toolkit</h1>
+
+  <div class="intro-block">
+    <p>
+      Recovery requires having alternative ways to cope with stress, emotions, and triggers.
+      This section helps you build a personalized toolkit of healthy coping strategies.
+    </p>
+  </div>
+
+  <h2>Healthy Coping Strategies</h2>
+
+  <div class="exercise-block">
+    <h3>Physical Strategies</h3>
+    <p>List physical activities that help you manage stress and cravings:</p>
+    <div class="writing-lines-small"></div>
+    <p><em>Examples: walking, exercise, deep breathing, yoga, dancing</em></p>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Mental Strategies</h3>
+    <p>List mental or cognitive activities that help ground you:</p>
+    <div class="writing-lines-small"></div>
+    <p><em>Examples: meditation, journaling, reading, puzzles, positive self-talk</em></p>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Social Strategies</h3>
+    <p>List ways you can connect with others for support:</p>
+    <div class="writing-lines-small"></div>
+    <p><em>Examples: calling a friend, attending a meeting, spending time with family</em></p>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Creative Strategies</h3>
+    <p>List creative activities that help you express yourself:</p>
+    <div class="writing-lines-small"></div>
+    <p><em>Examples: art, music, writing, cooking, crafting, gardening</em></p>
+  </div>
+
+  <h2>Emergency Coping Plan</h2>
+  <div class="highlight-box">
+    <p><strong>When I feel triggered, I will:</strong></p>
+    <ol>
+      <li>Stop and breathe—take 5 deep breaths</li>
+      <li>Check HALT—Am I Hungry, Angry, Lonely, or Tired?</li>
+      <li>Call: <div class="writing-lines-small" style="min-height: 35px; display: inline-block; width: 60%;"></div></li>
+      <li>Go to: <div class="writing-lines-small" style="min-height: 35px; display: inline-block; width: 60%;"></div></li>
+      <li>Do: <div class="writing-lines-small" style="min-height: 35px; display: inline-block; width: 60%;"></div></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== RELAPSE PREVENTION ==================== -->
+<div class="page page-break">
+  <h1>Relapse Prevention Plan</h1>
+
+  <div class="intro-block">
+    <p>
+      Relapse is not a sign of failure—it's often part of the recovery journey. However, having
+      a solid prevention plan can help you recognize warning signs early and take action before
+      relapse occurs.
+    </p>
+  </div>
+
+  <h2>Warning Signs</h2>
+
+  <div class="exercise-block">
+    <h3>What are your personal warning signs that you may be heading toward relapse?</h3>
+    <p>Consider changes in thinking, behavior, emotions, or routines.</p>
+    <ul class="checklist">
+      <li style="padding-left: 40px;"><div class="writing-lines-small" style="margin-left: 10px;"></div></li>
+      <li style="padding-left: 40px;"><div class="writing-lines-small" style="margin-left: 10px;"></div></li>
+      <li style="padding-left: 40px;"><div class="writing-lines-small" style="margin-left: 10px;"></div></li>
+      <li style="padding-left: 40px;"><div class="writing-lines-small" style="margin-left: 10px;"></div></li>
+      <li style="padding-left: 40px;"><div class="writing-lines-small" style="margin-left: 10px;"></div></li>
+    </ul>
+  </div>
+
+  <h2>Support Network</h2>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Person</th>
+        <th>Relationship</th>
+        <th>Phone Number</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>My Reasons to Stay Sober</h2>
+
+  <div class="exercise-block">
+    <h3>List your most important reasons for maintaining recovery:</h3>
+    <div class="writing-lines-container"></div>
+  </div>
+</div>
+
+<!-- ==================== GOAL SETTING ==================== -->
+<div class="page page-break">
+  <h1>Goal Setting for Recovery</h1>
+
+  <div class="intro-block">
+    <p>
+      Recovery isn't just about stopping substance use—it's about building a life worth living.
+      Setting meaningful goals gives you direction and purpose as you move forward.
+    </p>
+  </div>
+
+  <h2>Short-Term Goals (Next 30 Days)</h2>
+
+  <div class="goal-card">
+    <h4>Goal 1:</h4>
+    <div class="writing-lines-small"></div>
+    <p><strong>Action steps to achieve this goal:</strong></p>
+    <div class="writing-lines-small"></div>
+    <p><strong>How will I know I've achieved it?</strong></p>
+    <div class="writing-lines-small"></div>
+  </div>
+
+  <div class="goal-card">
+    <h4>Goal 2:</h4>
+    <div class="writing-lines-small"></div>
+    <p><strong>Action steps to achieve this goal:</strong></p>
+    <div class="writing-lines-small"></div>
+    <p><strong>How will I know I've achieved it?</strong></p>
+    <div class="writing-lines-small"></div>
+  </div>
+
+  <h2>Medium-Term Goals (3-6 Months)</h2>
+
+  <div class="goal-card">
+    <h4>Goal 1:</h4>
+    <div class="writing-lines-small"></div>
+    <p><strong>Action steps to achieve this goal:</strong></p>
+    <div class="writing-lines-small"></div>
+  </div>
+
+  <div class="goal-card">
+    <h4>Goal 2:</h4>
+    <div class="writing-lines-small"></div>
+    <p><strong>Action steps to achieve this goal:</strong></p>
+    <div class="writing-lines-small"></div>
+  </div>
+</div>
+
+<!-- ==================== LONG-TERM VISION ==================== -->
+<div class="page page-break">
+  <h1>Your Vision for the Future</h1>
+
+  <h2>Long-Term Goals (1 Year and Beyond)</h2>
+
+  <div class="exercise-block">
+    <h3>Where do you see yourself in one year?</h3>
+    <p>Describe your life, relationships, career, health, and emotional state.</p>
+    <div class="writing-lines-container"></div>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What kind of person do you want to become?</h3>
+    <p>Describe the character traits, values, and qualities you want to embody.</p>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <h2>Life Areas to Nurture</h2>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Life Area</th>
+        <th>Current State</th>
+        <th>Where I Want to Be</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Physical Health</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Mental Health</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Relationships</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Career/Education</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Finances</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+      <tr>
+        <td><strong>Spiritual/Personal Growth</strong></td>
+        <td><div class="table-input"></div></td>
+        <td><div class="table-input"></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== DAILY PRACTICES ==================== -->
+<div class="page page-break">
+  <h1>Daily Practices for Recovery</h1>
+
+  <div class="intro-block">
+    <p>
+      Recovery is built one day at a time through consistent, intentional practices. This section
+      helps you establish daily routines that support your wellbeing and strengthen your recovery.
+    </p>
+  </div>
+
+  <h2>Morning Routine</h2>
+
+  <div class="exercise-block">
+    <h3>What practices will you incorporate into your morning to start the day strong?</h3>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <h2>Evening Routine</h2>
+
+  <div class="exercise-block">
+    <h3>What practices will you incorporate into your evening to end the day peacefully?</h3>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <h2>Daily Check-In</h2>
+
+  <div class="highlight-box">
+    <p><strong>Use these questions for daily self-reflection:</strong></p>
+    <ul>
+      <li>How am I feeling physically today?</li>
+      <li>How am I feeling emotionally today?</li>
+      <li>Did I experience any triggers today? How did I handle them?</li>
+      <li>What am I grateful for today?</li>
+      <li>What did I do today to support my recovery?</li>
+      <li>Is there anything I need to address or process?</li>
+    </ul>
+  </div>
+
+  <h2>Weekly Self-Care Activities</h2>
+
+  <div class="exercise-block">
+    <h3>List activities you commit to doing each week for self-care:</h3>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Self-Care Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Monday</td><td></td></tr>
+        <tr><td>Tuesday</td><td></td></tr>
+        <tr><td>Wednesday</td><td></td></tr>
+        <tr><td>Thursday</td><td></td></tr>
+        <tr><td>Friday</td><td></td></tr>
+        <tr><td>Saturday</td><td></td></tr>
+        <tr><td>Sunday</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== GRATITUDE & AFFIRMATIONS ==================== -->
+<div class="page page-break">
+  <h1>Gratitude & Affirmations</h1>
+
+  <div class="intro-block">
+    <p>
+      Cultivating gratitude and positive self-talk can transform your mindset and support
+      lasting recovery. This section provides space for ongoing practice.
+    </p>
+  </div>
+
+  <h2>Gratitude Practice</h2>
+
+  <div class="exercise-block">
+    <h3>List 10 things you are grateful for today:</h3>
+    <ol class="numbered-list">
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+    </ol>
+  </div>
+
+  <h2>Personal Affirmations</h2>
+
+  <div class="highlight-box">
+    <p><strong>Sample Affirmations for Recovery:</strong></p>
+    <ul>
+      <li>I am worthy of a healthy, substance-free life.</li>
+      <li>I have the strength to overcome any challenge.</li>
+      <li>Every day, I am becoming a better version of myself.</li>
+      <li>I deserve happiness, peace, and fulfillment.</li>
+      <li>My past does not define my future.</li>
+    </ul>
+  </div>
+
+  <div class="exercise-block">
+    <h3>Write 5 personal affirmations that resonate with you:</h3>
+    <ol class="numbered-list">
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+      <li><div class="writing-lines-small"></div></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== COMMITMENT PAGE ==================== -->
+<div class="page page-break">
+  <h1>My Commitment to Recovery</h1>
+
+  <div class="quote">
+    "Today, I choose myself. I choose growth. I choose recovery."
+  </div>
+
+  <div class="commitment-box">
+    <h2 style="border: none; padding: 0; margin-bottom: 20px;">Personal Commitment Statement</h2>
+
+    <p style="font-size: 1.1rem; line-height: 2;">
+      I, <span style="border-bottom: 2px solid var(--navy); padding: 0 50px;"></span>,
+      commit to my recovery and personal empowerment.
+    </p>
+
+    <p style="margin-top: 25px;">
+      I acknowledge that I have the power within me to create lasting change. I commit to:
+    </p>
+
+    <div class="writing-area">
+      <div class="writing-lines-container"></div>
+    </div>
+
+    <p style="margin-top: 30px;">
+      I will treat myself with compassion, hold myself accountable, and continue to grow
+      each day. I am worthy of a fulfilling, substance-free life.
+    </p>
+
+    <div style="display: flex; justify-content: space-around; margin-top: 40px;">
+      <div>
+        <div class="signature-line"></div>
+        <p>Signature</p>
+      </div>
+      <div>
+        <div class="date-line"></div>
+        <p>Date</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2>Reflection on Your Journey</h2>
+
+  <div class="exercise-block">
+    <h3>As you complete this workbook, what have you learned about yourself?</h3>
+    <div class="writing-lines-container"></div>
+  </div>
+
+  <div class="exercise-block">
+    <h3>What are you most proud of in your recovery journey so far?</h3>
+    <div class="writing-lines-container"></div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT & RESOURCES ==================== -->
+<div class="page page-break">
+  <h1>Resources & Support</h1>
+
+  <div class="intro-block">
+    <p>
+      Recovery is a journey best traveled with support. Remember that help is always available,
+      and reaching out is a sign of strength, not weakness.
+    </p>
+  </div>
+
+  <div class="contact-section">
+    <h2>Contact Trifecta</h2>
+
+    <div class="logo-container" style="margin-bottom: 25px;">
+      <img src="assets/trifecta-logo.png" alt="Trifecta Logo" style="height: 80px; background: white; padding: 10px; border-radius: 10px;">
+    </div>
+
+    <p class="contact-item"><strong>Phone:</strong> 587-577-3554</p>
+    <p class="contact-item"><strong>Email:</strong> info@trifectaaddictionservices.com</p>
+    <p class="contact-item"><strong>Website:</strong> www.trifectaaddictionservices.com</p>
+  </div>
+
+  <h2 style="margin-top: 40px;">Additional Resources</h2>
+
+  <div class="exercise-block">
+    <h3>Crisis Lines & Emergency Contacts:</h3>
+    <ul>
+      <li><strong>National Crisis Line:</strong> 1-800-273-8255</li>
+      <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+      <li><strong>Emergency:</strong> 911</li>
+    </ul>
+
+    <h3 style="margin-top: 20px;">My Personal Emergency Contacts:</h3>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Relationship</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <p>
+      <strong>Trifecta Addiction & Mental Health Services</strong><br>
+      In Partnership with Illuminate<br>
+      <em>Mind Body Soul | Ignite Your Inner Light</em>
+    </p>
+    <p style="margin-top: 15px; font-size: 0.85rem;">
+      This workbook is for personal use and is intended to supplement professional treatment,
+      not replace it. If you are struggling, please reach out for professional support.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
